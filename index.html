@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b1b">
+<title>VioletTube — смотреть вместе с мечтой</title>
+<style>
+:root{--bg:#0d0916;--panel:#171126;--panel2:#211832;--purple:#a56bff;--pink:#e879f9;--muted:#a99bbd;--white:#f8f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 0%,#32165a 0,transparent 34%),var(--bg);color:var(--white);font:14px Inter,system-ui,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 25%,#57269a 0,transparent 48%),#0d0916}
+.login-card{width:min(410px,100%);padding:34px;background:#171126ed;border:1px solid #6d43a1;border-radius:24px;text-align:center;box-shadow:0 25px 90px #0009}
+.brand{font-size:25px;font-weight:850;letter-spacing:-.8px}.brand .v{color:#c59aff}.brand .tube{color:#fff}
+.login-logo{margin:28px auto 18px;width:72px;height:72px;border-radius:22px;background:linear-gradient(140deg,#d58cff,#7134d5);display:grid;place-items:center;font-size:30px;box-shadow:0 10px 35px #8b5cf677}
+.login-card h1{font-size:25px;margin:10px 0}.login-card p{color:var(--muted);line-height:1.6}
+.google{width:100%;margin-top:20px;padding:14px;border-radius:12px;background:#fff;color:#241b30;font-weight:750}.google b{color:#4285f4;font-size:19px;margin-right:10px}.google:disabled{opacity:.65;cursor:wait}
+.demo{margin-top:13px;background:transparent;color:#c9a7ff;text-decoration:underline}
+#authStatus{min-height:18px;font-size:12px;color:#d7c3f4;margin-top:12px}
+header{height:66px;display:flex;align-items:center;gap:25px;padding:0 28px;background:#100b1beF;border-bottom:1px solid #302143;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.brand{white-space:nowrap}.search{display:flex;align-items:center;max-width:530px;flex:1;background:#211832;border:1px solid #38274f;border-radius:11px;padding:0 13px}.search span{color:#9e8bb7}.search input{width:100%;padding:11px;background:transparent;border:0;outline:0;color:white}.header-right{margin-left:auto;display:flex;align-items:center;gap:17px}.bell{font-size:18px;color:#c4b4d7}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#d58cff,#7134d5);font-weight:800;overflow:hidden;background-size:cover;background-position:center}
+.shell{display:grid;grid-template-columns:205px minmax(0,1fr);max-width:1600px;margin:auto;min-height:calc(100vh - 66px)}
+aside{padding:24px 14px 18px 22px;border-right:1px solid #261b36;display:flex;flex-direction:column;gap:5px;min-height:calc(100vh - 66px);position:sticky;top:66px;height:calc(100vh - 66px)}
+.nav-label{color:#766987;text-transform:uppercase;font-size:10px;letter-spacing:1.4px;padding:14px 12px 7px}.nav{width:100%;text-align:left;background:transparent;color:#b8abc9;padding:11px 12px;border-radius:9px;display:flex;gap:12px;align-items:center}.nav .ico{width:17px;text-align:center;font-size:15px}.nav:hover,.nav.active{background:#302044;color:#fff}.nav.active{box-shadow:inset 2px 0 #c18bff}.logout{margin-top:auto}
+main{padding:24px 28px 50px;min-width:0}.hero{height:285px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(90deg,#090b1b 0%,#10152b88 46%,transparent 100%),linear-gradient(0deg,#0b0917aa,transparent 50%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400&q=85') center 43%/cover;box-shadow:0 15px 50px #0007;border:1px solid #3b2b50}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090814 0%,#100c1d99 48%,transparent 100%)}
+.hero-content{position:absolute;z-index:1;left:34px;top:30px;max-width:440px}.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:#8b5cf633;border:1px solid #bd8cff55;color:#d9bdff;font-size:11px;font-weight:700}.hero h1{font-size:clamp(25px,3vw,38px);line-height:1.05;margin:17px 0 10px;letter-spacing:-1px}.hero p{color:#c9c1d5;line-height:1.5;max-width:360px;font-size:12px}.hero-actions{display:flex;gap:10px;margin-top:18px}.primary{background:linear-gradient(100deg,#c084fc,#8b5cf6);color:#160c23;padding:10px 18px;border-radius:9px;font-weight:800;box-shadow:0 5px 20px #9b5cff44}.secondary{background:#ffffff20;border:1px solid #ffffff30;padding:10px 14px;border-radius:9px}
+.section{margin-top:25px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.section h2{font-size:17px;margin:0;font-weight:750}.see{background:transparent;color:#c9a8f5;font-size:11px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.movie{min-width:0;cursor:pointer}.poster{height:125px;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(135deg,#18395c,#7b4ca8);display:flex;align-items:center;justify-content:center;font-size:40px;border:1px solid #ffffff12}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080611bb,transparent 70%)}.poster .poster-title{position:absolute;left:11px;bottom:10px;font-weight:800;font-size:12px;text-shadow:0 2px 5px #000}.poster .duration{position:absolute;right:8px;bottom:8px;background:#080611cc;border-radius:4px;padding:3px 5px;font-size:9px}.progress{position:absolute;bottom:0;left:0;height:3px;width:42%;background:#c084fc}.movie h3{font-size:12px;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:#9486a8;font-size:10px}.poster.p2{background:linear-gradient(135deg,#143f3c,#b38a52)}.poster.p3{background:linear-gradient(135deg,#24304c,#8592a7)}.poster.p4{background:linear-gradient(135deg,#3b155c,#df8bca)}.poster.p5{background:linear-gradient(135deg,#162d4d,#57a3bd)}.poster.p6{background:linear-gradient(135deg,#48202b,#e39b69)}.poster.p7{background:linear-gradient(135deg,#182c55,#a9b5e5)}.poster.p8{background:linear-gradient(135deg,#1d194b,#7c4cbd)}
+.continue .poster{height:105px}.continue .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.watch{background:#171126;border:1px solid #39264e;padding:18px;border-radius:15px}.screen{aspect-ratio:16/9;background:radial-gradient(circle,#38205b,#05030a 70%);display:grid;place-items:center;border-radius:10px;font-size:52px;color:#d8b7ff}.watch h2{font-size:19px}.watch p{color:var(--muted)}.watch-actions{display:flex;gap:10px}.watch-actions button{background:#302044;padding:9px 13px;border-radius:9px}
+.empty{color:var(--muted);padding:28px;text-align:center}
+.mobile-bottom{display:none}
+@media(max-width:560px){
+  .mobile-bottom{position:fixed;z-index:30;left:0;right:0;bottom:0;height:64px;background:#0b0b0b;display:flex;align-items:center;justify-content:space-around;padding:0 12px calc(env(safe-area-inset-bottom) * .25);border-top:1px solid #181818}
+  .mobile-tab{width:56px;height:56px;background:transparent;color:#f5f5f5;display:grid;place-items:center;padding:8px;border-radius:50%}
+  .mobile-tab svg{width:42px;height:42px;display:block}
+  .mobile-tab.active{color:#fff}
+  .profile-tab span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#d58cff,#7134d5);font-weight:800;font-size:19px;background-size:cover;background-position:center;overflow:hidden}
+  main{padding-bottom:92px}
+}
+@media(max-width:900px){.shell{grid-template-columns:68px 1fr}aside{padding:18px 9px;align-items:center}.nav{justify-content:center;padding:12px 0}.nav .txt,.nav-label{display:none}.logout{margin-top:auto}main{padding:20px}.cards,.continue .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{height:260px}}
+@media(max-width:560px){header{height:58px;padding:0 13px;gap:12px}.brand{font-size:20px}.search{padding:0 8px}.search input{font-size:12px;padding:9px 7px}.header-right{gap:9px}.bell{display:none}.shell{grid-template-columns:1fr}.shell aside{display:none!important}.nav{width:42px;height:40px}.logout{display:none}main{padding:14px 13px 78px}.hero{height:250px;background-position:60% center}.hero-content{left:18px;top:20px;max-width:75%}.hero h1{font-size:25px}.hero p{font-size:11px}.cards,.continue .cards{gap:12px}.poster{height:105px}.continue .poster{height:88px}}
+
+.upload-dialog{position:fixed;inset:0;z-index:60;background:#05030acc;display:grid;place-items:center;padding:18px}
+.upload-card{width:min(440px,100%);background:#171126;border:1px solid #6d43a1;border-radius:18px;padding:20px;box-shadow:0 20px 70px #000b}
+.upload-card h2{margin:0 0 16px}.upload-card label{display:block;color:#cbb9df;margin:12px 0 6px}
+.upload-card input[type=text],.upload-card input[type=file]{width:100%;padding:11px;border:1px solid #49345f;border-radius:9px;background:#211832;color:#fff}
+.upload-card video{width:100%;max-height:210px;margin-top:12px;border-radius:10px;background:#05030a}
+.upload-actions{display:flex;gap:10px;margin-top:16px}.upload-actions button{padding:10px 14px;border-radius:9px;background:#302044}
+.upload-actions .primary{background:linear-gradient(100deg,#c084fc,#8b5cf6);color:#160c23}
+.upload-note{font-size:11px;color:#a99bbd;line-height:1.5}
+.watch video{width:100%;aspect-ratio:16/9;max-height:65vh;background:#05030a;border-radius:10px}
+
+</style>
+</head>
+<body>
+<section class="login" id="login"><div class="login-card">
+  <div class="brand"><span class="v">Violet</span><span class="tube">Tube</span></div>
+  <div class="login-logo">▶</div><h1>Твой мир видео</h1>
+  <p>Фильмы, мультфильмы и любимые видео — всё в одном месте.</p>
+  <button class="google" id="google"><b>G</b> Продолжить через Google</button>
+  <button class="demo" id="demo">Посмотреть демо</button>
+  <p id="authStatus" role="status" aria-live="polite"></p>
+  <p style="font-size:11px;margin-top:12px">Вход защищён Firebase Authentication.</p>
+</div></section>
+
+<div id="app" class="hidden">
+<header><div class="brand"><span class="v">Violet</span><span class="tube">Tube</span></div><label class="search"><span>⌕</span><input id="query" placeholder="Поиск фильмов, видео, авторов..."></label><div class="header-right"><span class="bell">♧</span><div class="avatar" id="avatar" title="Профиль пользователя">V</div></div></header>
+<div class="shell">
+<aside>
+<button class="nav active" data-page="home"><span class="ico">⌂</span><span class="txt">Главная</span></button>
+<button class="nav"><span class="ico">◉</span><span class="txt">Обзор</span></button>
+<button class="nav"><span class="ico">▣</span><span class="txt">Категории</span></button>
+<button class="nav"><span class="ico">♡</span><span class="txt">Избранное</span></button>
+<div class="nav-label">Моя библиотека</div>
+<button class="nav"><span class="ico">◷</span><span class="txt">Продолжить просмотр</span></button>
+<button class="nav"><span class="ico">◴</span><span class="txt">Недавно добавлено</span></button>
+<button class="nav"><span class="ico">▤</span><span class="txt">Мои подписки</span></button>
+<button class="nav"><span class="ico">⇩</span><span class="txt">Загрузки</span></button>
+
+<button class="nav logout" id="logout"><span class="ico">⇥</span><span class="txt">Выйти</span></button>
+</aside>
+<main>
+<div id="home">
+<section class="hero"><div class="hero-content"><span class="tag">✦ СЕЙЧАС В ТРЕНДЕ</span><h1>Приключение<br>за пределами мира</h1><p>Открой удивительные истории, отправляйся в путешествие и найди своё следующее любимое видео.</p><div class="hero-actions"><button class="primary" id="heroPlay">▶ Смотреть</button><button class="secondary" id="heroInfo">＋ В список</button></div></div></section>
+<section class="section continue"><div class="section-head"><h2>Продолжить просмотр</h2><button class="see">Смотреть всё →</button></div><div class="cards" id="continueCards"></div></section>
+<section class="section"><div class="section-head"><h2>Вам может понравиться</h2><button class="see">Смотреть всё →</button></div><div class="cards" id="suggestCards"></div></section>
+</div>
+<div id="watch" class="hidden"></div>
+</main></div>
+
+<div class="upload-dialog hidden" id="uploadDialog" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+  <div class="upload-card">
+    <h2 id="uploadTitle">Добавить видео</h2>
+    <label for="videoTitle">Название видео</label>
+    <input id="videoTitle" type="text" maxlength="80" placeholder="Например, Моё первое видео">
+    <label for="videoFile">Выбери видеофайл</label>
+    <input id="videoFile" type="file" accept="video/*">
+    <video id="videoPreview" class="hidden" controls playsinline></video>
+    <p class="upload-note">Видео сохранится в этом браузере на этом устройстве. Оно пока не будет опубликовано для других пользователей.</p>
+    <div class="upload-actions">
+      <button id="cancelUpload" type="button">Отмена</button>
+      <button id="saveUpload" class="primary" type="button">Добавить</button>
+    </div>
+    <p id="uploadStatus" class="upload-note" role="status"></p>
+  </div>
+</div>
+
+<nav class="mobile-bottom" aria-label="Нижняя навигация">
+  <button class="mobile-tab active" id="mobileHome" aria-label="Главная" title="Главная">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.7h-6v-6h-6v6H3z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="mobile-tab" id="mobileShorts" aria-label="Короткие видео" title="Короткие видео">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.2 18 8.5a3 3 0 0 1 0 5.2l-8.8 5a3 3 0 0 1-4.5-2.6V6a3 3 0 0 1 3.5-2.8Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="m9 8 6 4-6 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="mobile-tab" id="mobileCreate" aria-label="Добавить видео" title="Добавить видео">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+  <button class="mobile-tab profile-tab" id="mobileProfile" aria-label="Профиль" title="Профиль"><span id="mobileAvatar">V</span></button>
+</nav></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut,
+  onAuthStateChanged, setPersistence, browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDhS1sNKclG-IoGeblJfQPoGSwCunZ8BSI",
+  authDomain: "violettube-bde23.firebaseapp.com",
+  projectId: "violettube-bde23",
+  storageBucket: "violettube-bde23.firebasestorage.app",
+  messagingSenderId: "1057837867595",
+  appId: "1:1057837867595:web:cbb769847a0d02979223ce",
+  measurementId: "G-YYN4BKFG7G"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
+
+const $ = selector => document.querySelector(selector);
+let demoMode = false;
+let currentUser = null;
+
+const films = [
+ {title:"Тайна затерянного мира",genre:"Приключения • 2026",emoji:"🌌",time:"12:35",cls:"",views:"12 тыс. просмотров"},
+ {title:"Легенда изумрудного леса",genre:"Фэнтези • 2026",emoji:"🌲",time:"08:42",cls:"p2",views:"8,4 тыс. просмотров"},
+ {title:"Последний страж",genre:"Фантастика • 2025",emoji:"🛡️",time:"21:08",cls:"p3",views:"34 тыс. просмотров"},
+ {title:"Магия далёких звёзд",genre:"Мультфильм • 2026",emoji:"✨",time:"16:20",cls:"p4",views:"51 тыс. просмотров"},
+ {title:"Океан приключений",genre:"Семейное • 2025",emoji:"🐬",time:"09:14",cls:"p5",views:"19 тыс. просмотров"},
+ {title:"Город после заката",genre:"Драма • 2026",emoji:"🌆",time:"18:05",cls:"p6",views:"6,2 тыс. просмотров"},
+ {title:"Планета чудес",genre:"Документальное • 2025",emoji:"🪐",time:"14:50",cls:"p7",views:"27 тыс. просмотров"},
+ {title:"Секрет волшебной долины",genre:"Анимация • 2026",emoji:"🦋",time:"11:33",cls:"p8",views:"42 тыс. просмотров"}
+];
+
+function setStatus(message, isError=false) {
+  const status = $("#authStatus");
+  if (status) {
+    status.textContent = message;
+    status.style.color = isError ? "#ff9bba" : "#d7c3f4";
+  }
+}
+
+function enter(user=null, isDemo=false) {
+  demoMode = isDemo;
+  currentUser = user;
+  $("#login").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+
+  const avatar = $("#avatar");
+  if (user?.photoURL) {
+    avatar.textContent = "";
+    avatar.style.backgroundImage = `url("${user.photoURL}")`;
+  } else {
+    avatar.style.backgroundImage = "";
+    avatar.textContent = (user?.displayName?.[0] || "V").toUpperCase();
+  }
+  avatar.title = user ? `${user.displayName || "Пользователь"} · ${user.email || ""}` : "Демо-режим";
+  const mobileAvatar = $("#mobileAvatar");
+  if (mobileAvatar) {
+    mobileAvatar.textContent = user?.photoURL ? "" : (user?.displayName?.[0] || "V").toUpperCase();
+    mobileAvatar.style.backgroundImage = user?.photoURL ? `url("${user.photoURL}")` : "";
+  }
+  render();
+}
+
+function showLogin() {
+  currentUser = null;
+  demoMode = false;
+  $("#app").classList.add("hidden");
+  $("#login").classList.remove("hidden");
+  $("#avatar").style.backgroundImage = "";
+  $("#avatar").textContent = "V";
+  const mobileAvatar = $("#mobileAvatar");
+  if (mobileAvatar) { mobileAvatar.textContent = "V"; mobileAvatar.style.backgroundImage = ""; }
+}
+
+function card(f, i, progress=false) {
+  return `<article class="movie" data-i="${i}">
+    <div class="poster ${f.cls}"><span>${f.emoji}</span><b class="poster-title">${f.title}</b>
+    <small class="duration">${f.time || "Видео"}</small>${progress ? '<i class="progress"></i>' : ''}</div>
+    <h3>${f.title}</h3><div class="meta">${f.genre}</div></article>`;
+}
+
+function render(list=films) {
+  $("#continueCards").innerHTML = list.slice(0,4).map((f,i)=>card(f,i,true)).join("");
+  $("#suggestCards").innerHTML = list.slice(4).map((f,i)=>card(f,i+4)).join("");
+  document.querySelectorAll(".movie").forEach(el => {
+    el.onclick = () => openFilm(list[Number(el.dataset.i)]);
+  });
+}
+
+function openFilm(f) {
+  if (!f) return;
+  $("#home").classList.add("hidden");
+  $("#watch").classList.remove("hidden");
+  $("#watch").innerHTML = `<div class="watch">${f.videoUrl
+    ? `<video src="${f.videoUrl}" controls playsinline preload="metadata"></video>`
+    : `<div class="screen">▶</div>`}
+    <h2>${f.title}</h2><p>${f.genre}${f.views ? " · " + f.views : ""}</p>
+    ${f.videoUrl ? "" : "<p>Это демонстрационная карточка видео.</p>"}
+    <div class="watch-actions"><button id="like">♡ Нравится</button><button id="back">← Назад</button></div></div>`;
+  $("#like").onclick = e => e.currentTarget.textContent = "♥ Понравилось";
+  $("#back").onclick = () => {
+    $("#watch").classList.add("hidden");
+    $("#home").classList.remove("hidden");
+  };
+}
+
+async function saveUserProfile(user) {
+  // Профиль хранится в Firestore в документе users/{uid}.
+  await setDoc(doc(db, "users", user.uid), {
+    uid: user.uid,
+    displayName: user.displayName || "",
+    email: user.email || "",
+    photoURL: user.photoURL || "",
+    provider: "google",
+    lastLoginAt: serverTimestamp()
+  }, { merge: true });
+}
+
+$("#google").addEventListener("click", async () => {
+  const button = $("#google");
+  button.disabled = true;
+  setStatus("Открываем окно Google…");
+  try {
+    await signInWithPopup(auth, googleProvider);
+    // Вход и отображение приложения обрабатывает onAuthStateChanged ниже.
+  } catch (error) {
+    console.error("Google sign-in error:", error);
+    const messages = {
+      "auth/popup-closed-by-user": "Окно входа было закрыто. Попробуйте ещё раз.",
+      "auth/popup-blocked": "Браузер заблокировал окно. Разрешите всплывающие окна для сайта.",
+      "auth/unauthorized-domain": "Домен сайта не добавлен в Firebase → Authentication → Settings → Authorized domains.",
+      "auth/operation-not-allowed": "В Firebase Console не включён провайдер Google.",
+      "auth/network-request-failed": "Проблема с сетью. Проверьте подключение к интернету."
+    };
+    setStatus(messages[error.code] || `Не удалось войти: ${error.message}`, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("#demo").addEventListener("click", () => enter(null, true));
+
+$("#logout").addEventListener("click", async () => {
+  if (demoMode) {
+    showLogin();
+    return;
+  }
+  try {
+    await signOut(auth);
+    // Возврат на экран входа выполнит onAuthStateChanged.
+  } catch (error) {
+    console.error("Sign-out error:", error);
+    alert("Не удалось выйти из аккаунта: " + error.message);
+  }
+});
+
+$("#query").addEventListener("input", () => {
+  const q = $("#query").value.trim().toLowerCase();
+  const found = films.filter(f => (f.title + " " + f.genre).toLowerCase().includes(q));
+  render(found);
+  $("#home").classList.remove("hidden");
+  $("#watch").classList.add("hidden");
+});
+
+$("#mobileHome").addEventListener("click", () => {
+  $("#watch").classList.add("hidden");
+  $("#home").classList.remove("hidden");
+  document.querySelectorAll(".mobile-tab").forEach(x => x.classList.remove("active"));
+  $("#mobileHome").classList.add("active");
+});
+$("#mobileShorts").addEventListener("click", () => {
+  document.querySelectorAll(".mobile-tab").forEach(x => x.classList.remove("active"));
+  $("#mobileShorts").classList.add("active");
+  openFilm(films[3]);
+});
+
+// Локальная библиотека видео: IndexedDB сохраняет выбранные файлы между перезапусками.
+const videoDBPromise = new Promise((resolve, reject) => {
+  const request = indexedDB.open("VioletTubeVideos", 1);
+  request.onupgradeneeded = () => request.result.createObjectStore("videos", {keyPath: "id"});
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = () => reject(request.error);
+});
+
+async function storeUploadedVideo(record) {
+  const database = await videoDBPromise;
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction("videos", "readwrite");
+    tx.objectStore("videos").put(record);
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function restoreUploadedVideos() {
+  try {
+    const database = await videoDBPromise;
+    const records = await new Promise((resolve, reject) => {
+      const request = database.transaction("videos").objectStore("videos").getAll();
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = () => reject(request.error);
+    });
+    records.forEach(record => {
+      if (!films.some(f => f.id === record.id)) {
+        films.unshift({...record, videoUrl: URL.createObjectURL(record.blob)});
+      }
+    });
+    render();
+  } catch (error) {
+    console.warn("Не удалось восстановить локальные видео:", error);
+  }
+}
+
+const uploadDialog = $("#uploadDialog");
+const videoFileInput = $("#videoFile");
+const videoPreview = $("#videoPreview");
+
+function closeUploadDialog() {
+  uploadDialog.classList.add("hidden");
+  videoPreview.pause();
+  videoPreview.classList.add("hidden");
+  videoPreview.removeAttribute("src");
+  videoPreview.load();
+  videoFileInput.value = "";
+  $("#videoTitle").value = "";
+  $("#uploadStatus").textContent = "";
+}
+
+$("#mobileCreate").addEventListener("click", () => {
+  uploadDialog.classList.remove("hidden");
+  $("#videoTitle").focus();
+});
+$("#cancelUpload").addEventListener("click", closeUploadDialog);
+videoFileInput.addEventListener("change", () => {
+  const file = videoFileInput.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("video/")) {
+    $("#uploadStatus").textContent = "Выбери видеофайл.";
+    videoFileInput.value = "";
+    return;
+  }
+  videoPreview.src = URL.createObjectURL(file);
+  videoPreview.classList.remove("hidden");
+  videoPreview.load();
+});
+
+$("#saveUpload").addEventListener("click", async () => {
+  const file = videoFileInput.files?.[0];
+  const title = $("#videoTitle").value.trim() || file?.name?.replace(/\.[^.]+$/, "") || "";
+  const status = $("#uploadStatus");
+  if (!file) {
+    status.textContent = "Сначала выбери видеофайл.";
+    return;
+  }
+  if (!file.type.startsWith("video/")) {
+    status.textContent = "Этот файл не похож на видео.";
+    return;
+  }
+  const button = $("#saveUpload");
+  button.disabled = true;
+  status.textContent = "Сохраняю видео…";
+  try {
+    const id = "uploaded-" + Date.now();
+    const record = {
+      id, title, genre: "Моё видео", emoji: "🎬", time: "Видео",
+      cls: "p8", views: "", blob: file
+    };
+    await storeUploadedVideo(record);
+    films.unshift({...record, videoUrl: URL.createObjectURL(file)});
+    render();
+    closeUploadDialog();
+    $("#watch").classList.add("hidden");
+    $("#home").classList.remove("hidden");
+    document.querySelectorAll(".mobile-tab").forEach(x => x.classList.remove("active"));
+    $("#mobileHome").classList.add("active");
+  } catch (error) {
+    console.error("Video upload failed:", error);
+    status.textContent = "Не удалось сохранить файл. Возможно, не хватает места в браузере.";
+  } finally {
+    button.disabled = false;
+  }
+});
+restoreUploadedVideos();
+
+$("#mobileProfile").addEventListener("click", () => {
+  if (currentUser || demoMode) $("#logout").click();
+  else showLogin();
+});
+
+$("#heroPlay").addEventListener("click", () => openFilm(films[0]));
+$("#heroInfo").addEventListener("click", e => e.currentTarget.textContent = "✓ В списке");
+
+document.querySelectorAll(".nav").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+  });
+});
+
+// Firebase сохраняет вход между перезагрузками и восстанавливает состояние пользователя.
+try {
+  await setPersistence(auth, browserLocalPersistence);
+  onAuthStateChanged(auth, async user => {
+    if (user) {
+      enter(user, false);
+      try {
+        await saveUserProfile(user);
+      } catch (profileError) {
+        console.error("Firestore profile save error:", profileError);
+        // Сам вход остаётся успешным даже если Firestore ещё не настроен.
+        setStatus("Вы вошли, но профиль не сохранён. Проверьте Firestore и его правила.");
+      }
+    } else if (!demoMode) {
+      showLogin();
+    }
+  });
+} catch (error) {
+  console.error("Firebase initialization error:", error);
+  setStatus("Не удалось запустить Firebase: " + error.message, true);
+}
+</script>
+</body>
+</html>
